@@ -1,32 +1,35 @@
-<?php
-$punten = 7;
-$render = '';
-if ($punten >= 6) {
-    $render = 'Voldoende';
-} else {
-    $render = 'Nog oefenen';
-}
-for ($i = 1; $i <= 3; $i++) {
-    $render .= ' | ronde ' . $i;
-}
-?>
+
 <!doctype html>
 <html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Voorwaarden en herhalingen</title>
-    <link rel="stylesheet" href="../style.css">
+    <title>Deeltallen berekenen</title>
+
 </head>
 <body>
-    <h2>Voorwaarden en herhalingen</h2><p id="resultaat"><?= htmlspecialchars($render) ?></p>
+    <h2>Deeltallen berekenen</h2></p>
 
-    Je deeltal
-    <input type="number" id="deeltal"><br>
+   <form method="post"> Je tafelgetal
+    <input type="number" name="getal1"><br>
 
-    Je vermenigingsfactor
-    <input type="number" id="vermenigingfactor">
+    Je begingetal
+    <input type="number" name="getal2">
 
-    <button>Controleer</button>
+    <button type="submit">Controleer</button>
+</form>
 </body>
 </html>
+<?php
+if (isset($_POST['getal1'], $_POST['getal2'])) {
+    $getal1 = (float) $_POST['getal1'];
+    $getal2 = (float) $_POST['getal2'];
+
+    if ($getal2 == 0) {
+        echo 'Vul een getal in dat niet nul is.';
+    } else {
+        $uitkomst = $getal1 / $getal2;
+        echo 'Dit is je uitkomst: ' . $uitkomst;
+    }
+}
+?>
